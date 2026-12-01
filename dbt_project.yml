@@ -1,0 +1,13 @@
+name: 'snowflake_warehouse'
+version: '1.0.0'
+config-version: 2
+profile: 'snowflake_warehouse'
+
+model-paths: ['models']
+
+models:
+  snowflake_warehouse:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

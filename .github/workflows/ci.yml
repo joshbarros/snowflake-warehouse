@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  dbt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "dbt-snowflake==1.9.*"
+      - name: dummy key + dbt parse (no connection needed)
+        run: |
+          openssl genrsa -out /tmp/k.p8 2048
+          chmod 600 /tmp/k.p8
+          export SNOWFLAKE_ACCOUNT=ci SNOWFLAKE_PRIVATE_KEY_PATH=/tmp/k.p8
+          dbt parse --profiles-dir .
